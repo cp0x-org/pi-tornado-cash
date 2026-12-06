@@ -1,3 +1,4 @@
+import rpcConfig from './rpcConfig'
 import { execSync } from 'child_process'
 import webpack from 'webpack'
 
@@ -260,8 +261,8 @@ export default {
   },
 
   provider: {
-    // rpcUrl: `https://mainnet.infura.io/v3/${process.env.INFURA_KEY}`
-    rpcUrl: `https://rpc.ankr.com/eth/47bc999735174156f83a6beedf6ebe21b176ce5557722134222ac721f8761c2a`
+    // First Ethereum mainnet endpoint from rpcConfig.js (a keyless public RPC).
+    rpcUrl: Object.values(rpcConfig.netId1)[0].url
   },
 
   // todo make custom loading page

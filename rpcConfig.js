@@ -1,7 +1,12 @@
 // Central place for all RPC endpoints.
 // NOTE: only Ethereum Mainnet (netId1) is actively used by this deployment,
 // other networks are kept for config completeness only.
+//
+// Keys are read from the environment at BUILD time (nuxt generate inlines them
+// into the client bundle) and at run time by the cache-updater scripts. A provider
+// whose key is missing is left out instead of producing a `.../v3/undefined` URL.
 const {
+  ANKR_KEY,
   INFURA_KEY,
   ALCHEMY_MAINNET_KEY,
   ALCHEMY_POLYGON_KEY,
@@ -10,20 +15,33 @@ const {
   ALCHEMY_GOERLI_KEY
 } = process.env
 
+// Returns { [id]: { name, url } } only when `key` is set, otherwise {}.
+const keyed = (id, name, key, buildUrl) => (key ? { [id]: { name, url: buildUrl(key) } } : {})
+
 export default {
   netId1: {
-    Ankr: {
-      name: 'Ankr',
-      url: 'https://rpc.ankr.com/eth/47bc999735174156f83a6beedf6ebe21b176ce5557722134222ac721f8761c2a'
+    // Keyless public endpoints: the first one that passes `checkRpc` is preselected,
+    // so the order here is the preference order (see store/settings.js).
+    PublicNode: {
+      name: 'PublicNode',
+      url: 'https://ethereum-rpc.publicnode.com'
     },
-    Infura: {
-      name: 'Infura',
-      url: `https://mainnet.infura.io/v3/${INFURA_KEY}`
+    dRPC: {
+      name: 'dRPC',
+      url: 'https://eth.drpc.org'
     },
-    Alchemy: {
-      name: 'Alchemy',
-      url: `https://eth-mainnet.alchemyapi.io/v2/${ALCHEMY_MAINNET_KEY}`
-    }
+    '1RPC': {
+      name: '1RPC',
+      url: 'https://1rpc.io/eth'
+    },
+    Flashbots: {
+      name: 'Flashbots Protect',
+      url: 'https://rpc.flashbots.net'
+    },
+    // Optional keyed providers, included only when the key is present in the environment.
+    ...keyed('Ankr', 'Ankr', ANKR_KEY, (k) => `https://rpc.ankr.com/eth/${k}`),
+    ...keyed('Infura', 'Infura', INFURA_KEY, (k) => `https://mainnet.infura.io/v3/${k}`),
+    ...keyed('Alchemy', 'Alchemy', ALCHEMY_MAINNET_KEY, (k) => `https://eth-mainnet.g.alchemy.com/v2/${k}`)
   },
   netId56: {
     publicRpc1: {
@@ -40,38 +58,33 @@ export default {
     }
   },
   netId137: {
-    Infura: {
-      name: 'Infura',
-      url: `https://polygon-mainnet.infura.io/v3/${INFURA_KEY}`
+    publicRpc: {
+      name: 'Polygon Public RPC',
+      url: 'https://polygon-rpc.com'
     },
-    Alchemy: {
-      name: 'Alchemy',
-      url: `https://polygon-mainnet.g.alchemy.com/v2/${ALCHEMY_POLYGON_KEY}`
-    }
+    ...keyed('Infura', 'Infura', INFURA_KEY, (k) => `https://polygon-mainnet.infura.io/v3/${k}`),
+    ...keyed(
+      'Alchemy',
+      'Alchemy',
+      ALCHEMY_POLYGON_KEY,
+      (k) => `https://polygon-mainnet.g.alchemy.com/v2/${k}`
+    )
   },
   netId10: {
-    Alchemy: {
-      name: 'Alchemy',
-      url: `https://opt-mainnet.g.alchemy.com/v2/${ALCHEMY_OPTIMISM_KEY}`
+    publicRpc: {
+      name: 'Optimism Public RPC',
+      url: 'https://mainnet.optimism.io'
     },
-    Infura: {
-      name: 'Infura',
-      url: `https://optimism-mainnet.infura.io/v3/${INFURA_KEY}`
-    }
+    ...keyed('Alchemy', 'Alchemy', ALCHEMY_OPTIMISM_KEY, (k) => `https://opt-mainnet.g.alchemy.com/v2/${k}`),
+    ...keyed('Infura', 'Infura', INFURA_KEY, (k) => `https://optimism-mainnet.infura.io/v3/${k}`)
   },
   netId42161: {
     Arbitrum: {
       name: 'Arbitrum Public RPC',
       url: 'https://arb1.arbitrum.io/rpc'
     },
-    Alchemy: {
-      name: 'Alchemy',
-      url: `https://arb-mainnet.g.alchemy.com/v2/${ALCHEMY_ARBITRUM_KEY}`
-    },
-    Infura: {
-      name: 'Infura',
-      url: `https://arbitrum-mainnet.infura.io/v3/${INFURA_KEY}`
-    }
+    ...keyed('Alchemy', 'Alchemy', ALCHEMY_ARBITRUM_KEY, (k) => `https://arb-mainnet.g.alchemy.com/v2/${k}`),
+    ...keyed('Infura', 'Infura', INFURA_KEY, (k) => `https://arbitrum-mainnet.infura.io/v3/${k}`)
   },
   netId100: {
     publicRpc: {
@@ -86,9 +99,7 @@ export default {
     }
   },
   netId5: {
-    Alchemy: {
-      name: 'Alchemy',
-      url: `https://eth-goerli.alchemyapi.io/v2/${ALCHEMY_GOERLI_KEY}`
-    }
+    // Goerli is deprecated; kept only for config completeness.
+    ...keyed('Alchemy', 'Alchemy', ALCHEMY_GOERLI_KEY, (k) => `https://eth-goerli.g.alchemy.com/v2/${k}`)
   }
 }

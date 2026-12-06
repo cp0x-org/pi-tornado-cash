@@ -18,7 +18,8 @@ function buildGroth16() {
 }
 
 function getEns() {
-  const provider = new Web3.providers.HttpProvider(networkConfig.netId1.rpcUrls.Infura.url)
+  const [{ url: rpcUrl }] = Object.values(networkConfig.netId1.rpcUrls)
+  const provider = new Web3.providers.HttpProvider(rpcUrl)
   return new ENS({ provider, ensAddress: getEnsAddress('1') })
 }
 

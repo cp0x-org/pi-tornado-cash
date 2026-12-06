@@ -59,6 +59,10 @@ yarn update:caches 1
 
 RPC endpoints are configured in `rpcConfig.js` (only Ethereum mainnet is
 actively used by this deployment).
+By default the UI and the cache-updater use keyless public RPCs (PublicNode,
+dRPC, 1RPC, Flashbots). Ankr / Infura / Alchemy are added to the list only when
+`ANKR_KEY` / `INFURA_KEY` / `ALCHEMY_MAINNET_KEY` are set: for the UI at build
+time (`docker build --build-arg INFURA_KEY=...`), for the cache-updater at run time.
 
 ### Manual (individual commands)
 
