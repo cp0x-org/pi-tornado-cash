@@ -12,6 +12,15 @@ RUN yarn install --frozen-lockfile
 COPY . .
 
 ARG NUXT_ENV_BASE_URL=https://tornado.cp0x.com
+
+# Optional RPC provider keys. Without them the UI uses keyless public RPCs
+# (see rpcConfig.js). They are inlined into the client bundle by `yarn generate`.
+ARG ANKR_KEY=
+ARG INFURA_KEY=
+ARG ALCHEMY_MAINNET_KEY=
+ENV ANKR_KEY=$ANKR_KEY
+ENV INFURA_KEY=$INFURA_KEY
+ENV ALCHEMY_MAINNET_KEY=$ALCHEMY_MAINNET_KEY
 ENV NUXT_ENV_BASE_URL=$NUXT_ENV_BASE_URL
 ENV BASE_URL=$NUXT_ENV_BASE_URL
 ENV NUXT_BASE_URL=$NUXT_ENV_BASE_URL
