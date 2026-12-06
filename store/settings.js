@@ -5,11 +5,15 @@ import networkConfig from '../networkConfig'
 const GOVERNANCE_VERSION_SELECTOR = '0x54fd4d50'
 const RPC_CHECK_ACCOUNT = '0x0000000000000000000000000000000000000001'
 
+// Without API keys a network may have no predefined RPC (see rpcConfig.js);
+// fall back to an empty custom RPC so the UI asks the user to set one.
+const EMPTY_RPC = { name: 'custom', url: '' }
+
 const getFirstRpcs = (acc, [netId, { rpcUrls }]) => {
   const [rpc] = Object.values(rpcUrls)
 
   acc[netId] = {
-    rpc
+    rpc: rpc || EMPTY_RPC
   }
 
   return acc
