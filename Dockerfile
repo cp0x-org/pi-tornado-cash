@@ -7,7 +7,7 @@ ENV NUXT_TELEMETRY_DISABLED=1
 
 COPY package*.json yarn.lock* ./
 COPY patches ./patches
-RUN yarn install --frozen-lockfile
+RUN yarn install --frozen-lockfile --network-timeout 600000
 
 COPY . .
 
@@ -37,7 +37,7 @@ WORKDIR /app
 # Ставим все зависимости (можно с --production, но лучше полностью)
 COPY package*.json yarn.lock ./
 COPY patches ./patches
-RUN yarn install --frozen-lockfile
+RUN yarn install --frozen-lockfile --network-timeout 600000
 
 # Копируем сборку
 COPY --from=build /app/dist ./dist
