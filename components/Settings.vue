@@ -111,7 +111,8 @@ export default {
       this.checkingRpc = false
       this.hasErrorRpc = { type: '', msg: '' }
 
-      this.rpc = Object.entries(this.networkConfig.rpcUrls)[0][1]
+      const [firstRpc] = Object.values(this.networkConfig.rpcUrls)
+      this.rpc = firstRpc || { name: 'custom', url: '' }
       this.selectedRpc = this.rpc.name
       this.checkRpc(this.rpc)
     },
