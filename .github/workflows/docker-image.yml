@@ -83,10 +83,15 @@ jobs:
           IMAGE: ${{ steps.meta.outputs.image }}
           EXTRA_TAGS: ${{ steps.meta.outputs.extra_tags }}
           # layer cache in GitHub Actions cache; provenance off so ghcr does not show "unknown/unknown" entries
+          # RPC provider keys are inlined into the client bundle by `yarn generate`
+          # (see rpcConfig.js). Repository secrets; an unset secret leaves the provider out.
           EXTRA_BUILD_ARGS: >-
             --cache-from type=gha
             --cache-to type=gha,mode=max
             --provenance=false
+            --build-arg ANKR_KEY=${{ secrets.ANKR_KEY }}
+            --build-arg INFURA_KEY=${{ secrets.INFURA_KEY }}
+            --build-arg ALCHEMY_MAINNET_KEY=${{ secrets.ALCHEMY_MAINNET_KEY }}
         run: bash ./build.sh "${{ steps.meta.outputs.version }}"
 
       - name: Write job summary

@@ -20,8 +20,10 @@ const keyed = (id, name, key, buildUrl) => (key ? { [id]: { name, url: buildUrl(
 
 export default {
   netId1: {
-    // Keyless public endpoints: the first one that passes `checkRpc` is preselected,
-    // so the order here is the preference order (see store/settings.js).
+    // The first entry that passes `checkRpc` is preselected, so the order here is the
+    // preference order (see store/settings.js): the keyed Ankr endpoint when a key is
+    // configured, then keyless public endpoints as fallbacks.
+    ...keyed('Ankr', 'Ankr', ANKR_KEY, (k) => `https://rpc.ankr.com/eth/${k}`),
     PublicNode: {
       name: 'PublicNode',
       url: 'https://ethereum-rpc.publicnode.com'
@@ -38,8 +40,6 @@ export default {
       name: 'Flashbots Protect',
       url: 'https://rpc.flashbots.net'
     },
-    // Optional keyed providers, included only when the key is present in the environment.
-    ...keyed('Ankr', 'Ankr', ANKR_KEY, (k) => `https://rpc.ankr.com/eth/${k}`),
     ...keyed('Infura', 'Infura', INFURA_KEY, (k) => `https://mainnet.infura.io/v3/${k}`),
     ...keyed('Alchemy', 'Alchemy', ALCHEMY_MAINNET_KEY, (k) => `https://eth-mainnet.g.alchemy.com/v2/${k}`)
   },
