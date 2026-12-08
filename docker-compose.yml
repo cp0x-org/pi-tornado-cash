@@ -19,7 +19,7 @@ services:
     restart: always
     container_name: web-tornadocash-ui
     ports:
-      - '3008:3000'
+      - '127.0.0.1:3008:3000'
     volumes:
       - ./data/events:/app/dist/events
       - ./data/trees:/app/dist/trees
