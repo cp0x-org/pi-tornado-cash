@@ -2,7 +2,6 @@
   "closeNotification": "Close notification",
   "indexNotification": "Tornado.cash {link}. However, it is still an experimental software. Please use at your own risk.",
   "indexNotificationLinkText": "was audited",
-  "binanceInternalTxsNotification": "Please, do not use Binance wallet addresses for withdrawals. Internal transactions (including Tornado.cash withdrawals) are not currently supported on Binance Exchange. If you have an issue receiving your funds, you should contact Binance support.",
   "deposit": "Deposit",
   "depositButton": "Deposit",
   "withdraw": "Withdraw",

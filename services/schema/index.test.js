@@ -1,13 +1,8 @@
 import schema from './index'
 
-const NET_IDS = [1, 5, 10, 56, 100, 137, 42161, 43114]
-
 describe('relayer status schema (ajv)', () => {
-  it('compiles a validator for every supported network', () => {
-    for (const netId of NET_IDS) {
-      const validate = schema.getRelayerValidateFunction(netId)
-      expect(typeof validate).toBe('function')
-    }
+  it('compiles a validator for Ethereum mainnet', () => {
+    expect(typeof schema.getRelayerValidateFunction(1)).toBe('function')
   })
 
   it('rejects an empty relayer status', () => {

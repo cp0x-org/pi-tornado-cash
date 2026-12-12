@@ -47,11 +47,7 @@ export async function loadCachedEvents({ name, directory, deployedBlock }) {
 export async function getPastEvents({ type, fromBlock, netId, events, contractAttrs }) {
   let downloadedEvents = events
 
-  let [{ url: rpcUrl }] = Object.values(networkConfig[`netId${netId}`].rpcUrls)
-
-  if (netId === '5') {
-    rpcUrl = `https://goerli.infura.io/v3/${process.env.INFURA_KEY}`
-  }
+  const [{ url: rpcUrl }] = Object.values(networkConfig[`netId${netId}`].rpcUrls)
 
   const provider = new Web3.providers.HttpProvider(rpcUrl)
   const web3 = new Web3(provider)
@@ -62,7 +58,7 @@ export async function getPastEvents({ type, fromBlock, netId, events, contractAt
 
   // Ankr rejects eth_getLogs ranges above 10000 blocks
   const MAX_BLOCK_RANGE = 10000
-  const blockRange = Number(netId) === 56 ? 4950 : Math.min(blockDifference / 20 || 1, MAX_BLOCK_RANGE)
+  const blockRange = Math.min(blockDifference / 20 || 1, MAX_BLOCK_RANGE)
 
   let chunksCount = blockDifference === 0 ? 1 : Math.ceil(blockDifference / blockRange)
   const chunkSize = Math.ceil(blockDifference / chunksCount)

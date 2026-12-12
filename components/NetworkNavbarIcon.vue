@@ -17,16 +17,6 @@ export default {
       switch (this.netId) {
         case 1:
           return 'Ethereum'
-        case 5:
-          return 'Goerli'
-        case 56:
-          return 'BSC Mainnet'
-        case 137:
-          return 'Polygon Network'
-        case 42161:
-          return 'Arbitrum'
-        case 43114:
-          return 'Avalanche'
         default:
           return this.networkName
       }
