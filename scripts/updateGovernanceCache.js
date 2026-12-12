@@ -186,7 +186,10 @@ function loadCache({ filePath, defaultCache }) {
 }
 
 function persistCache({ filePath, cache }) {
-  fs.writeFileSync(filePath, JSON.stringify(cache, null, 2) + '\n')
+  // write + rename so the UI never serves a half-written file
+  const tmpPath = `${filePath}.tmp`
+  fs.writeFileSync(tmpPath, JSON.stringify(cache, null, 2) + '\n')
+  fs.renameSync(tmpPath, filePath)
 }
 
 async function getPastEventsChunked({ contract, eventName, fromBlock, toBlock }) {

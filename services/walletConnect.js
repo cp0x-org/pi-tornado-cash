@@ -11,8 +11,7 @@ const SUPPORTED_WALLETS = ['metamask', 'trust', 'imtoken', 'genericWeb3']
 
 const RECONNECT_TIME = 3600000 // 1 hour
 
-// A network may have no predefined RPC at all (e.g. Goerli without ALCHEMY_GOERLI_KEY,
-// see rpcConfig.js); this runs at module load, so it must not throw on an empty list.
+// This runs at module load, so it must not throw on an empty RPC list.
 const getFirstRpcUrls = (acc, netId) => {
   const { rpcUrls } = networkConfig[`netId${netId}`]
   const [rpc] = Object.values(rpcUrls)

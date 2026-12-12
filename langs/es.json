@@ -2,7 +2,6 @@
   "closeNotification": "Cerrar notificación",
   "indexNotification": "Tornado.cash {link}. No obstante, todavía es un software experimental. Por favor, úselo teniendo en cuenta el riesgo y bajo su responsabilidad.",
   "indexNotificationLinkText": "ha sido auditado",
-  "binanceInternalTxsNotification": "Por favor, no use direcciones a monederos Binance para retiros. Las transacciones internas (incluidos los retiros de Tornado.cash) actualmente no son compatibles con el Exchange de Binance. Si tiene problemas en la recepción de sus fondos, debería contactar con el soporte de Binance.",
   "deposit": "Depósito",
   "depositButton": "Depósito",
   "withdraw": "Retiro",

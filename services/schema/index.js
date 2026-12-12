@@ -18,24 +18,9 @@ ajv.addKeyword({
   errors: true
 })
 
-function getRelayerValidateFunction(netId) {
-  switch (netId) {
-    case 56:
-      return ajv.getSchema('bscRelayer')
-    case 100:
-      return ajv.getSchema('xdaiRelayer')
-    case 137:
-      return ajv.getSchema('polygonRelayer')
-    case 43114:
-      return ajv.getSchema('avalancheRelayer')
-
-    case 10:
-    case 42161:
-      return ajv.getSchema('l2Relayer')
-
-    default:
-      return ajv.getSchema('defaultRelayer')
-  }
+// Only Ethereum mainnet is supported, so there is a single relayer status schema.
+function getRelayerValidateFunction() {
+  return ajv.getSchema('defaultRelayer')
 }
 
 export default {

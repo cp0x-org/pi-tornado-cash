@@ -105,13 +105,7 @@ export default {
     ...mapGetters('metamask', ['networkConfig', 'netId']),
     ...mapGetters('txHashKeeper', ['addressExplorerUrl']),
     duneLink() {
-      const mainnetNetworks = [1, 5]
-
-      if (mainnetNetworks.includes(Number(this.netId))) {
-        return 'https://dune.xyz/poma/tornado-cash_1'
-      }
-
-      return 'https://dune.xyz/fennec/Tornado-Cash-Cross-chain-Dashboard'
+      return 'https://dune.xyz/poma/tornado-cash_1'
     },
     locales() {
       return this.$i18n.availableLocales

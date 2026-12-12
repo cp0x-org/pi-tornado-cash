@@ -153,27 +153,12 @@ const getters = {
       action = ACTION.WITHDRAW
     }
 
-    if (getters.isOptimismConnected) {
-      action = ACTION.OP_WITHDRAW
-    }
-
-    if (getters.isArbitrumConnected) {
-      action = ACTION.ARB_WITHDRAW
-    }
-
     return ACTION_GAS[action]
   },
   networkFee: (state, getters, rootState, rootGetters) => {
     const gasPrice = rootGetters['gasPrices/gasPrice']
 
-    const networkFee = toBN(gasPrice).mul(toBN(getters.withdrawGas))
-
-    if (getters.isOptimismConnected) {
-      const l1Fee = rootGetters['gasPrices/l1Fee']
-      return networkFee.add(toBN(l1Fee))
-    }
-
-    return networkFee
+    return toBN(gasPrice).mul(toBN(getters.withdrawGas))
   },
   relayerFee: (state, getters, rootState, rootGetters) => {
     const { currency, amount } = rootState.application.selectedStatistic
@@ -251,14 +236,6 @@ const getters = {
   },
   hasEnabledLightProxy: (state, getters, rootState, rootGetters) => {
     return Boolean(rootGetters['metamask/networkConfig']['tornado-proxy-light.contract.tornadocash.eth'])
-  },
-  isOptimismConnected: (state, getters, rootState, rootGetters) => {
-    const netId = rootGetters['metamask/netId']
-    return Number(netId) === 10
-  },
-  isArbitrumConnected: (state, getters, rootState, rootGetters) => {
-    const netId = rootGetters['metamask/netId']
-    return Number(netId) === 42161
   }
 }
 
@@ -450,9 +427,7 @@ const actions = {
       let cachedEvents = await dispatch('getEncryptedEventsFromDb', { netId })
 
       const networksWithCache = {
-        1: cachedEventsLength.mainnet.ENCRYPTED_NOTES,
-        5: cachedEventsLength.goerli.ENCRYPTED_NOTES,
-        56: cachedEventsLength.bsc.ENCRYPTED_NOTES
+        1: cachedEventsLength.mainnet.ENCRYPTED_NOTES
       }
 
       const LENGTH_CACHE = networksWithCache[Number(netId)]

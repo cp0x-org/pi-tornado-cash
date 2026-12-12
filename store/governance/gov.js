@@ -36,7 +36,13 @@ const isBlockRangeTooLargeError = (err) => {
     message.includes('block range is too large') ||
     message.includes('max block range') ||
     message.includes('maximum block range') ||
-    message.includes('exceed maximum')
+    message.includes('exceed maximum') ||
+    // public RPC wording: dRPC "ranges over 100 blocks are not supported",
+    // 1RPC "eth_getLogs is limited to 0 - 50 blocks range",
+    // Flashbots "block range greater than 2000 max"
+    message.includes('ranges over') ||
+    message.includes('blocks range') ||
+    message.includes('block range greater')
   )
 }
 
@@ -139,15 +145,29 @@ async function getPastEventsCachedAndChunked({
   let rpcEvents = []
 
   if (rpcFromBlock <= resolvedToBlock) {
-    rpcEvents = await getPastEventsChunked({
-      contract,
-      web3,
-      eventName,
-      fromBlock: rpcFromBlock,
-      toBlock: resolvedToBlock,
-      filter,
-      blockRange
-    })
+    try {
+      rpcEvents = await getPastEventsChunked({
+        contract,
+        web3,
+        eventName,
+        fromBlock: rpcFromBlock,
+        toBlock: resolvedToBlock,
+        filter,
+        blockRange
+      })
+    } catch (err) {
+      // Many public RPCs refuse eth_getLogs for the blocks after the cache
+      // (archive-only, tiny block ranges). Without a cache there is nothing to
+      // show, but with one it is better to show slightly stale data than nothing.
+      if (!Number.isFinite(cacheLastBlock)) {
+        throw err
+      }
+
+      console.warn(
+        `governance: ${eventName} logs after cached block ${cacheLastBlock} are unavailable on this RPC, using cache only:`,
+        err?.message
+      )
+    }
   }
 
   return cachedEvents.concat(rpcEvents)

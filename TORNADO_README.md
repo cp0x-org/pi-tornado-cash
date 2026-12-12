@@ -85,12 +85,3 @@ yarn update:tree 1
 
 yarn update:zip
 ```
-
-### Example for Binance Smart Chain:
-
-```
-yarn update:events 56
-yarn update:encrypted 56
-
-yarn update:zip
-```
