@@ -201,6 +201,9 @@ export default {
       new webpack.IgnorePlugin(/worker_threads/),
       new webpack.DefinePlugin({
         'process.env': JSON.stringify({
+          // every key read by rpcConfig.js must be listed here, otherwise it is
+          // undefined in the client bundle and the provider is missing from Settings
+          ANKR_KEY: process.env.ANKR_KEY,
           INFURA_KEY: process.env.INFURA_KEY,
           ALCHEMY_MAINNET_KEY: process.env.ALCHEMY_MAINNET_KEY,
           ALCHEMY_POLYGON_KEY: process.env.ALCHEMY_POLYGON_KEY,
